@@ -22,7 +22,9 @@ load_dotenv()
 #Налаштування папок і журналу
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "uploads"
+BACKUP_DIR = BASE_DIR / "backups"
 UPLOAD_DIR.mkdir(exist_ok=True)
+BACKUP_DIR.mkdir(exist_ok=True)
 logging.basicConfig(filename=BASE_DIR / "actions.log",level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
 STATUSES = ["Нова", "Прийнята", "У ремонті", "Очікує запчастини", "Завершена", "Відхилена"]
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -272,6 +274,8 @@ async def websocket_endpoint(websocket: WebSocket):
             await websocket.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(websocket, int(user_id))
+
+
 
 @app.get("/health")
 def health():
