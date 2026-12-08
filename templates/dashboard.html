@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Мої заявки{% endblock %}
+{% block content %}
+<h1>Вітаємо, {{ user.username }}!</h1>
+<div class="panel">
+    <h2>Створити заявку</h2>
+    <form action="/requests/create" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Назва проблеми</label><input name="title" maxlength="120" required>
+        <label>Тип техніки</label><input name="device_type" placeholder="Наприклад: ноутбук" required>
+        <label>Опис несправності</label><textarea name="description" minlength="5" required></textarea>
+        <label>Фото пошкодження (JPG, PNG, WEBP; до 5 МБ)</label><input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp">
+        <button class="button">Надіслати заявку</button>
+    </form>
+</div>
+<h2>Мої заявки</h2>
+{% for item in requests %}
+<div class="panel request-card">
+    <div class="request-heading"><h3>Заявка №{{ item.id }} — {{ item.title }}</h3><span class="status">{{ item.status }}</span></div>
+    <p><b>Техніка:</b> {{ item.device_type }}</p>
+    <p>{{ item.description }}</p>
+    {% if item.photo_path %}<img class="uploaded-photo" src="/uploads/{{ item.photo_path }}" alt="Фото несправності">{% endif %}
+    {% if item.admin_comment %}<p class="comment"><b>Коментар адміністратора:</b> {{ item.admin_comment }}</p>{% endif %}
+    <small>Створено: {{ item.created_at.strftime("%d.%m.%Y %H:%M") }}</small>
+</div>
+{% else %}
+<p>Поки що заявок немає.</p>
+{% endfor %}
+{% endblock %}

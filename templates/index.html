@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Головна — RepairService{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Ремонт техніки без зайвих турбот</h1>
+    <p>Створюйте заявки, додавайте фото несправностей та стежте за ремонтом онлайн.</p>
+    {% if user %}
+        <a class="button" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">Перейти до кабінету</a>
+    {% else %}
+        <a class="button" href="/register">Створити акаунт</a>
+        <a class="button secondary" href="/login">Увійти</a>
+    {% endif %}
+</section>
+{% endblock %}

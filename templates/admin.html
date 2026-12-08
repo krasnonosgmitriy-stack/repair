@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Адміністративна панель{% endblock %}
+{% block content %}
+<h1>Адміністративна панель</h1>
+<div class="stats">
+    <div class="stat"><b>{{ stats.total }}</b><span>Усього заявок</span></div>
+    <div class="stat"><b>{{ stats.new }}</b><span>Нові</span></div>
+    <div class="stat"><b>{{ stats.repair }}</b><span>У ремонті</span></div>
+    <div class="stat"><b>{{ stats.done }}</b><span>Завершені</span></div>
+</div>
+<div class="panel">
+    <h2>Пошук заявок</h2>
+    <form method="get" action="/admin" class="filters">
+        <input name="q" value="{{ q }}" placeholder="Назва, техніка, логін або email">
+        <select name="status">
+            <option value="">Усі статуси</option>
+            {% for s in statuses %}<option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <button class="button">Знайти</button>
+    </form>
+</div>
+{% for item in items %}
+<div class="panel">
+    <div class="request-heading"><h3>Заявка №{{ item.id }} — {{ item.title }}</h3><span class="status">{{ item.status }}</span></div>
+    <p><b>Клієнт:</b> {{ item.owner.username }} ({{ item.owner.email }})</p>
+    <p><b>Техніка:</b> {{ item.device_type }}</p>
+    <p>{{ item.description }}</p>
+    {% if item.photo_path %}<img class="uploaded-photo" src="/uploads/{{ item.photo_path }}" alt="Фото несправності">{% endif %}
+    <form method="post" action="/admin/request/{{ item.id }}/update">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Статус</label>
+        <select name="status">{% for s in statuses %}<option value="{{ s }}" {% if item.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+        <label>Коментар клієнту</label>
+        <textarea name="comment">{{ item.admin_comment or "" }}</textarea>
+        <button class="button">Зберегти зміни</button>
+    </form>
+</div>
+{% else %}
+<p>Заявок за цими параметрами не знайдено.</p>
+{% endfor %}
+<div class="panel">
+    <form method="post" action="/admin/backup">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="button secondary">Створити та завантажити копію БД</button>
+    </form>
+</div>
+{% endblock %}

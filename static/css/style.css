@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f3f5f8; color: #202938; }
+header { background: #172b4d; color: white; padding: 16px 7%; display: flex; justify-content: space-between; align-items: center; }
+header a, .link-button { color: white; text-decoration: none; margin-left: 16px; }
+.brand { font-size: 21px; font-weight: bold; margin: 0; }
+nav { display: flex; align-items: center; }
+main { width: min(1000px, 92%); margin: 32px auto; }
+.hero { text-align: center; background: white; border-radius: 14px; padding: 70px 25px; }
+.hero h1 { font-size: 36px; }
+.panel { background: white; padding: 22px; margin: 18px 0; border-radius: 12px; box-shadow: 0 3px 12px #14213d10; }
+.narrow { max-width: 480px; margin: 35px auto; }
+label { display: block; margin: 13px 0 6px; font-weight: bold; }
+input, textarea, select { width: 100%; padding: 11px; border: 1px solid #cbd2dc; border-radius: 7px; font: inherit; }
+textarea { min-height: 90px; resize: vertical; }
+.button { display: inline-block; margin-top: 15px; padding: 11px 18px; background: #1769aa; color: white; border: 0; border-radius: 7px; text-decoration: none; cursor: pointer; font-size: 15px; }
+.secondary { background: #52647a; }
+.link-button { background: none; border: 0; cursor: pointer; font-size: 15px; }
+.inline { display: inline; }
+.error { color: #b42318; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat { background: white; padding: 18px; border-radius: 10px; display: flex; flex-direction: column; gap: 7px; }
+.stat b { font-size: 27px; color: #1769aa; }
+.request-heading { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.status { background: #e5efff; color: #164e8a; padding: 6px 10px; border-radius: 20px; white-space: nowrap; }
+.uploaded-photo { display: block; max-width: 260px; max-height: 220px; object-fit: contain; margin: 12px 0; border-radius: 8px; }
+.comment { background: #f0f6ff; padding: 12px; border-radius: 7px; }
+.filters { display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; }
+@media (max-width: 650px) {
+    header { padding: 14px 4%; flex-wrap: wrap; gap: 10px; }
+    header a { margin-left: 8px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .filters { grid-template-columns: 1fr; }
+    .request-heading { align-items: flex-start; flex-direction: column; }
+    .hero h1 { font-size: 28px; }
+}
